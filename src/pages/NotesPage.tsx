@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { useAuth } from '../features/auth/store/AuthContext'
 import { useNotes } from '../features/notes/hooks/useNotes'
+import { notesService } from '../features/notes/service/notesService'
 import { NoteCard } from '../features/notes/components/NoteCard'
 import { NoteFormModal } from '../features/notes/components/NoteFormModal'
 import { Button, EmptyState, Spinner } from '../shared/ui'
@@ -55,6 +56,15 @@ export function NotesPage() {
       toast.success('Nota removida.')
     } catch {
       toast.error('Erro ao remover nota.')
+    }
+  }
+
+  const handleDownloadPdf = async (id: number) => {
+    try {
+      await notesService.downloadPdf(id)
+      toast.success('PDF baixado com sucesso!')
+    } catch {
+      toast.error('Erro ao gerar PDF. Nota não encontrada.')
     }
   }
 
@@ -123,6 +133,7 @@ export function NotesPage() {
                 note={note}
                 onEdit={openEdit}
                 onDelete={handleDelete}
+                onDownload={handleDownloadPdf}
               />
             ))}
           </div>

@@ -19,6 +19,10 @@ export const notesService = {
     return notesApi.deleteNote(id)
   },
 
+  async downloadPdf(id: number): Promise<void> {
+    return notesApi.downloadNotePdf(id)
+  },
+
   filterByUser(notes: Note[], userId: number): Note[] {
     return notes.filter((n) => n.userId === userId)
   },
